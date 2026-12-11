@@ -139,13 +139,19 @@ Terminal 안에서 `Ctrl+Z`를 누르면 attach에서 빠져나와 셸로 돌아
 ```
 ClaudeSessionLinker/
 ├─ ClaudeSessionLinker.uplugin
+├─ Config/FilterPlugin.ini
 ├─ Resources/Scripts/
 │  ├─ ClaudeLink.ps1            # attach / revive / create
-│  └─ RebuildAndRestart.ps1     # close editor → build → relaunch
+│  ├─ RebuildAndRestart.ps1     # close editor → build → relaunch
+│  └─ Common.ps1                # 두 스크립트가 공유하는 헬퍼
 └─ Source/ClaudeSessionLinker/
    ├─ ClaudeSessionLinker.Build.cs
    ├─ Public/ClaudeSessionLinkerSettings.h
-   └─ Private/ClaudeSessionLinkerModule.cpp
+   └─ Private/
+      ├─ ClaudeSessionLinkerModule.cpp      # 모듈: 메뉴, 콘솔 명령, 연결
+      ├─ ClaudeTerminalAttacher.h/.cpp      # Terminal 탭 찾기/열기 + attach 명령 입력
+      ├─ ClaudeEditorRestarter.h/.cpp       # 에디터 종료 흐름, 종료 요청 감시, 리빌드 스크립트 실행
+      └─ ClaudeSessionLinkerUtils.h/.cpp    # 경로, 상태 파일 이름, 설정 기본값
 ```
 
 런타임 상태 파일은 `<Project>/Saved/ClaudeSessionLinker/` 아래에 생깁니다: `session.json`, `editor.json`, `close_request.json`, `LastBuild.log`, `last_build.json`.
